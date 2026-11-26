@@ -86,9 +86,9 @@ fun WebViewScreen (webView: CustomWebView, vaViewModel: VAViewModel = viewModel(
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
-        var modifier = Modifier
-            .fillMaxSize()
-            .background(if(vaUiState.satelliteRunning) Color.Black else MaterialTheme.colorScheme.background)
+        // No background here: the WebView is opaque and covers this box, so a fill would only be
+        // overdraw (the Scaffold/Surface behind it are already black).
+        var modifier: Modifier = Modifier.fillMaxSize()
 
         if (vaUiState.isDND) {
             modifier = modifier.border(4.dp, Color.Red)

@@ -308,9 +308,11 @@ private fun Artwork(url: String?, metrics: PlayerMetrics) {
 @Composable
 private fun Progress(nowPlaying: SendspinNowPlaying, metrics: PlayerMetrics, colors: PlayerColors) {
     val position by produceState(initialValue = nowPlaying.positionNow(), nowPlaying) {
-        while (true) {
-            value = nowPlaying.positionNow()
+        value = nowPlaying.positionNow()
+        // The position only moves while playing; a new nowPlaying (play/pause/seek) restarts this.
+        while (nowPlaying.playing) {
             delay(PROGRESS_TICK_MS)
+            value = nowPlaying.positionNow()
         }
     }
     val labelStyle = MaterialTheme.typography.labelMedium
